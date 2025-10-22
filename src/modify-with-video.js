@@ -20,7 +20,7 @@
   - The bugs you found (what's wrong and why)
   - The fixes you implemented
 
-  ADD YOUR LOOM LINK HERE: __________
+  ADD YOUR LOOM LINK HERE:
 */
 
 const players = [
@@ -31,8 +31,10 @@ const players = [
 ];
 
 const increaseScore = (name) => {
-  for (let i = 0; i <= players.length; i++) {
-    if (players[i].name = name) {
+  for (let i = 0; i < players.length; i++) {
+    if (players[i].name === name) { // typeError
+      // original: if (players[i].name = name) and (let i = 0; i <= players.length; i++)
+      // fix: if (players[i].name === name) and (let i = 0; i < players.length; i++)
       players[i].score += 1;
     }
   }
@@ -46,17 +48,26 @@ const decreaseScore = (name) => {
   }
 }
 
-const resetAllScores = () => {
+const resetSingleScore = (player) => {
   for (let i = 0; i < players.length; i++) {
-    let player = players[i];
+    if (players[i].name === player) {
+      players[i].score = 0;
+    }
+  }
+}
+
+const resetAllScores = () => { // not resetting scores
+  for (let i = 0; i < players.length; i++) {
+    const player = players[i].name; // added .name on line 61 to set the
+    // variable as the current players name so
+    // resetSingleScore can check it
     resetSingleScore(player);
   }
 }
 
-const resetSingleScore = (player) => {
-  score = 0;
-}
-
+// doesnt refer to score key in object
+// original: score = 0;
+// fix: loop through each player and if name matches name player argument set their score to zero
 const getTopScorer = () => {
   let maxScore = -Infinity;
   let topPlayer;
@@ -75,15 +86,15 @@ const getTopScorer = () => {
 // Testing the functions
 // ============================================
 
-increaseScore('Alex');
-increaseScore('Alex');
-decreaseScore('Jordan');
-console.log(players);
-console.log(getTopScorer());
+increaseScore('Alex'); // increase alexs score to 1
+increaseScore('Alex'); // increase alexs score to 2
+decreaseScore('Jordan'); // decrease jordans score to -1
+console.log(players); // prints all players names and scores
+console.log(getTopScorer()); // prints the player with the highest score
 
-resetAllScores();
-console.log(players);
-console.log(getTopScorer());
+resetAllScores(); // sets all scores to zero
+console.log(players); // prints all players names and scores (should all be zero)
+console.log(getTopScorer()); // prints top scorer as first person in loop
 
 // ============================================
 // Exports

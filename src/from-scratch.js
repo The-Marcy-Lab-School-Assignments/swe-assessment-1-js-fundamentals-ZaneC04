@@ -15,7 +15,7 @@
 
 const petJudger = (petBreed, petName) => {
   if (petBreed === undefined || petName === undefined) {
-    console.log("Missing information. Please provide a valid pet.")
+    console.log('Missing information. Please provide a valid pet.')
   } else if (petBreed === 'dog') {
     console.log(`I love dogs! ${petName} is so cute!`)
   } else if (petBreed === 'cat') {
@@ -25,7 +25,7 @@ const petJudger = (petBreed, petName) => {
   } else if (petBreed === 'snake') {
     console.log(`Not a fan, please take ${petName} and leave.`)
   } else {
-    console.log(`What an...interesting pet.`)
+    console.log('What an...interesting pet.')
   }
 };
 
@@ -48,10 +48,9 @@ const shoutEveryLetterForLoop = (str) => {
   const shoutedStr = upperCaseStr.split('')
   if (str === undefined) {
     return
-  } else {
-    for (let i = 0; i < shoutedStr.length; i++) {
-      console.log(`${shoutedStr[i]}!`)
-    }
+  }
+  for (let i = 0; i < shoutedStr.length; i++) {
+    console.log(`${shoutedStr[i]}!`)
   }
 };
 
@@ -60,7 +59,14 @@ const shoutEveryLetterForLoop = (str) => {
 // ============================================
 
 const letterCaseCounts = (str) => {
-
+  const lowercase = str.toLowerCase();
+  const uppercase = str.toUpperCase();
+  const counter = {
+    lowercase: 0,
+    uppercase: 0,
+    neither: 0
+  }
+  return counter
 };
 
 // ============================================
@@ -68,7 +74,7 @@ const letterCaseCounts = (str) => {
 // ============================================
 
 const getNamesOfGreedyGnomes = (gnomes) => {
-  let greedyGnomesNames = [];
+  const greedyGnomesNames = [];
   if (!gnomes) {
     return greedyGnomesNames
   }
