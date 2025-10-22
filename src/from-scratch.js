@@ -44,9 +44,17 @@ const loopFromOneUpToAnother = (firstNum, secondNum) => {
 // ============================================
 
 const shoutEveryLetterForLoop = (str) => {
-  // Your code here
+  const upperCaseStr = str.toUpperCase();
+  const shoutedStr = upperCaseStr.split('')
+  if (str === undefined) {
+    return
+  } else {
+    for (let i = 0; i < shoutedStr.length; i++) {
+      console.log(`${shoutedStr[i]}!`)
+    }
+  }
 };
-
+shoutEveryLetterForLoop(`hey`)
 // ============================================
 // Question 4: letterCaseCounts
 // ============================================
