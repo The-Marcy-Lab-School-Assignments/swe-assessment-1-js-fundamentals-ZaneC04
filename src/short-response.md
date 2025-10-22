@@ -21,7 +21,34 @@ The following code would log to the console the value of the key ```name``` in t
 The following code logs to the console, ```Paul is the hardest working person in the room.``` **and** ```Laisha is also the hardest working person in the room.```. This happens because even though there is two constant declarations of ```theHustler```, **each declaration has different scope in the program which makes them separate variables of the same name.** Although this is a bad practice since having two variables with the same name but different scope could potentially get confusing, it is possible. The first declaration of ```theHustler``` is **outside** of the ```shoutOut``` function, while the second is within said function. Once the function is invoked, it refers back to the ```theHustler``` variable within the function, while the ```console.log``` statement after refers to the declaration **outside** of the function. 
 
 ### Question 4
+####  Rest Parameters: What are They?
+What happens when a programmer does not know the amount of parameters that will be in a function's call? Alternatively, what syntax can programmers use to add potentially infinite parameters to a function's declaration? The concept being referred to here are ***Rest parameters**. [According to MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters), Rest parameters allow "a function to accept an indefinite number of arguments", which solves the issues mentioned above. 
+#### Rest Parameters: How to Use
+Rest parameters are simple to implement into the declaration of a function. To do this, we use the syntax ```...``` and the name of our Rest parameters as the **last parameter** in our function. This is shown below. 
+```js
+const exampleFunction = (...Rest) => {
 
+}; 
+// Rest parameters can be the first parameter in a function as long as they're the only parameter! 
+
+const exampleFunction2 = (a, b, ...xYZ) => {
+
+};
+// Can also be used as the last parameters which makes a and be REQUIRED before our extra parameters. 
+```
+#### Rest Parameters: sum Function
+Another example of how to use rest parameters is illustrated below. In this function called ```sum```, we use rest parameters to allow the invocation of our function to sum together as many numbers as we might need!
+```js
+ const sum = (...nums) => {
+   let total = 0; // declaring our total to be returned later with our summed numbers
+   for (const num of nums) { /// iterating through each parameter given 
+    total += num; // adding said parameter to our total sum
+   };
+    return total; // returning our total sum
+ };
+console.log(sum(2, 3)); // 5
+console.log(sum(4, 2, 4)); // 10
+```
 
 ### Question 5
 

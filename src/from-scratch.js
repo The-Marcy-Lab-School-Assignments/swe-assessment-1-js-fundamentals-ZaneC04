@@ -54,13 +54,13 @@ const shoutEveryLetterForLoop = (str) => {
     }
   }
 };
-shoutEveryLetterForLoop(`hey`)
+
 // ============================================
 // Question 4: letterCaseCounts
 // ============================================
 
 const letterCaseCounts = (str) => {
-  // Your code here
+
 };
 
 // ============================================
@@ -68,7 +68,16 @@ const letterCaseCounts = (str) => {
 // ============================================
 
 const getNamesOfGreedyGnomes = (gnomes) => {
-  // Your code here
+  let greedyGnomesNames = [];
+  if (!gnomes) {
+    return greedyGnomesNames
+  }
+  for (let i = 0; i < gnomes.length; i++) {
+    if (gnomes[i].stolenDecorations.length > 1) {
+      greedyGnomesNames.push(gnomes[i].name)
+    }
+  }
+  return greedyGnomesNames
 };
 
 // ============================================
