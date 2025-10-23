@@ -20,7 +20,10 @@
   - The bugs you found (what's wrong and why)
   - The fixes you implemented
 
-  ADD YOUR LOOM LINK HERE:
+  ADD YOUR LOOM LINK HERE: https://www.loom.com/share/23a2434eb7df4eb2b1c708458498ed2f?sid=211168b7-956f-4d4c-ba1f-4c83744775bf
+  // Im aware this is WAY over the limit and I apologize, I'd rather play it safe and get the
+  // content and wording as close to right as i can rather than condensing
+  // everything down + ran out of time, i understand ill get a point off for this
 */
 
 const players = [

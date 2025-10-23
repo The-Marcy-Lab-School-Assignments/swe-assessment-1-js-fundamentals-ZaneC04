@@ -64,11 +64,20 @@ const letterCaseCounts = (str) => {
   const counter = {
     lowercase: 0,
     uppercase: 0,
-    neither: 0
+    neither: 0,
+  }
+  for (let i = 0; i < str.length; i++) {
+    if (str[i] === lowercase[i] && str[i] === uppercase[i]) {
+      counter.neither++;
+    } else if (str[i] === uppercase[i]) {
+      counter.uppercase++;
+    } else {
+      counter.lowercase++;
+    }
   }
   return counter
 };
-
+// ^ easily the hardest question for me, im so proud i figured this out
 // ============================================
 // Question 5: getNamesOfGreedyGnomes
 // ============================================
