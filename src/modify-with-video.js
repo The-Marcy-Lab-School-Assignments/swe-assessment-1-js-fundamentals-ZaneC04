@@ -52,11 +52,7 @@ const decreaseScore = (name) => {
 }
 
 const resetSingleScore = (player) => {
-  for (let i = 0; i < players.length; i++) {
-    if (players[i].name === player) {
-      players[i].score = 0;
-    }
-  }
+  player.score = 0;
 }
 
 const resetAllScores = () => { // not resetting scores
